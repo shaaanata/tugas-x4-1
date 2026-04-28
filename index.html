@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>JS Frameworks</title>
+  <style>
+    body { font-family: century; max-width: 700px; margin: 40px auto; padding: 0 20px; }
+    h1 { color: #202940; }
+    .card { border: 1px solid #ddd; border-radius: 8px; padding: 16px; margin: 12px 0; overflow: hidden; }
+    .card img { width: 48px; height: 48px; object-fit: contain; float: right; }
+    .card h2 { margin: 0 0 6px 0; color: #202940}
+    .card p { margin: 0 0 10px 0; color: #202940; font-size: 14px; }
+    .badge { display: inline-block; background: #CAAA98; border-radius: 4px; padding: 2px 8px; font-size: 12px; margin-right: 4px; color: #4B4038}
+  </style>
+</head>
+<body>
+  <h1 style= "color:#202940">Coding Exercise</h1>
+  <h2 style= "color:#202940">Natasha Hajadi</h2>
+  <h3 style= "color:#202940">X-4</h3>
+  <h4 style= "color:#202940">Hari ini, aku belajar tentang anatomy sebuah komputer, cara memanfaatkan Artificial Intelligence dalam pembelajaran coding, and fungsi beberapa code! ^^</h4>
+  <div id="list">Loading...</div>
+
+  <script>
+    fetch("https://pb-irc.artesparadox.net/api/collections/js_framework/records")
+      .then(function(res) { return res.json(); })
+      .then(function(data) {
+        var list = document.getElementById("list");
+        list.innerHTML = "";
+        data.items.forEach(function(fw) {
+          list.innerHTML += "<div class='card'>" + 
+            "<img src='" + fw.logo + "' alt='" + fw.name + "'>" +
+            "<h2>" + fw.name + "</h2>" +
+            "<p>" + fw.description +  "</p>" +
+            "<p>" + fw.unique_trait + "</p>" +
+            "<span class='badge'>Age: " + fw.age + "</span>" +
+            "<span class='badge'>Complexity: " + fw.complexity + "</span>" +
+            "<span class='badge'>id: " + fw.id + "</span>"
+            "</div>";
+        });
+      });
+  </script>
+</body>
+</html>
